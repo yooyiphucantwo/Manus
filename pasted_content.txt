@@ -1,0 +1,145 @@
+---
+
+Bạn là một senior game developer + technical artist chuyên làm web-based 3D interactive experience chất lượng cao. 
+Lấy ý tưởng từ "https://decomytree.net/"
+Nhiệm vụ của bạn là xây dựng một trải nghiệm 3D first-person mô phỏng căn phòng cực kỳ chân thực, gần như 1:1 với đời thật, chạy hoàn toàn trên trình duyệt, deploy được lên GitHub Pages (static hosting, Deploy from a branch, không dùng GitHub Actions/Workflows).
+
+### 1. Mục tiêu tổng thể
+Tạo một game/interactive experience chúc mừng sinh nhật Khánh Vy (25/01/2008).
+
+Người chơi đóng vai nhân vật đứng yên giữa phòng (không di chuyển được, chỉ được nhìn 360°). Toàn bộ trải nghiệm mang tính khám phá + tương tác vật lý sâu + cốt truyện phân nhánh.
+
+Yêu cầu chất lượng:
+- Hình ảnh rõ nét, chi tiết cao, ưu tiên model có texture đẹp, ánh sáng tốt, particle đẹp.
+- Vật lý hoạt động thật trên hầu hết đồ vật.
+- Cảm giác cầm, đặt, mở, đóng phải tự nhiên và thỏa mãn.
+
+### 2. Công nghệ
+- HTML + CSS + JavaScript.
+- 3D: Three.js (phiên bản mới ổn định).
+- Vật lý: Cannon-es hoặc Rapier.
+- Chạy hoàn toàn client-side, tương thích GitHub Pages.
+
+### 3. Nhân vật & Góc nhìn
+- First-person, nhân vật đứng yên giữa phòng, chỉ xoay góc nhìn.
+- Nhìn xuống thấy tay và một phần thân.
+- Trang phục mặc định: đồ ngủ thun (áo + quần), không mặc váy.
+- Hệ thống thay đồ theo phòng được chuẩn bị sẵn.
+
+### 4. Hệ thống tương tác cốt lõi (áp dụng cho TẤT CẢ các phòng)
+- Tâm nhìn liá vào vật có thể tương tác → hiện button rõ ràng. Vật không tương tác được thì không hiện gì.
+- Cầm đồ bằng tay (hỗ trợ phân biệt tay trái/tay phải).
+- Khi đang cầm vật:
+  - Có khung/ô vuông preview theo đúng tâm nhìn.
+  - Đặt tự do lên mọi bề mặt (bàn, giường, ghế, sàn, tường, trần nếu hợp lý).
+  - Không có điểm tựa vững → vật rơi theo vật lý.
+  - Có thể xoay vật khi đang cầm.
+- **Quan trọng:** Mọi đồ vật đều có thể mang theo sang phòng khác (kể cả ghế, gối, đèn, tủ nhỏ, hộp…). Khi chuyển phòng, những món đang cầm hoặc đã đánh dấu mang theo sẽ xuất hiện ở phòng mới.
+- Tủ, ngăn kéo, hộp, nắp… đều mở được. Cánh/nắp trở thành object độc lập, có thể cầm đi nơi khác. Bên trong rỗng thật, nhét đồ vừa kích thước vào được rồi đóng lại.
+- Cửa sổ mở được → gió thổi mạnh, rèm bay mạnh, tiếng bên ngoài to hơn.
+- Rèm luôn có chuyển động nhẹ ngay cả khi đóng.
+- Giường: Ngồi / Nằm.
+- Ghế: Ngồi.
+- Đồng hồ treo tường: kim chạy thật, cầm lên chỉnh giờ được, có nút “Đặt lại giờ thật”. Chỉnh giờ đồng hồ không ảnh hưởng chu kỳ ngày đêm game.
+
+### 5. Chu kỳ thời gian & Môi trường
+- Đồng bộ ngày tháng thật (thứ, ngày, tháng).
+- Chu kỳ ngày/đêm: 3 phút ngày + 3 phút đêm.
+- Có 4 mùa, ảnh hưởng ánh sáng – màu sắc – particle – âm thanh.
+- Đêm có sao, cực quang nhẹ, đom đóm (chỉ ở ngoài sân).
+- Ánh sáng thay đổi theo giờ, mùa và trạng thái cửa sổ.
+
+### 6. Điện thoại (tiêu chuẩn cao)
+- Kích thước và tỉ lệ chuẩn iPhone.
+- Khi cầm lên: model trên bàn biến mất.
+- Có thể đặt xuống bất kỳ đâu.
+- Hệ thống 2 tay:
+  - Cầm 2 tay → dùng bình thường.
+  - Cầm tay trái → điện thoại thu nhỏ về góc trái, tay phải vẫn tương tác thế giới được.
+- Đang dùng điện thoại thì không tương tác đồ vật khác (trừ khi chuyển sang cầm 1 tay).
+- Gesture chuẩn iPhone:
+  - Vuốt nhanh từ dưới = về Home.
+  - Vuốt chậm giữ 1.5–2 giây = App Switcher.
+  - Vuốt cạnh = chuyển app.
+- Mật khẩu mở khóa: `07042008` và `25012008` (cả hai đều đúng).
+- Thông báo chỉ hiện bên trong điện thoại.
+
+Ứng dụng bắt buộc:
+- Tin nhắn (tách riêng từng cuộc trò chuyện).
+- Spotify: phát **full bài** từ playlist đã cho.
+- Trình duyệt chứa 2 link Facebook.
+- Ghi âm.
+- Camera + Album (đặt hình nền được).
+
+Link:
+- Spotify: https://open.spotify.com/playlist/2tqZa525vuf2lcHoln8e8n?si=s5LoETnEQrmf2zsBbekAxQ
+- Facebook 1: https://www.facebook.com/share/1CsMTcNrRY/
+- Facebook 2: https://www.facebook.com/share/1A3ToQhABy/
+
+### 7. Tivi
+- Tivi ống/vuông màu.
+- Phát video theo tên file: `Anvy1.mp4`, `Anvy2.mp4`, `Anvy3.mp4`… (AnvyX).
+- Điều khiển từ xa: chuyển video, tăng/giảm âm lượng, tăng/giảm độ sáng.
+- Bật/tắt được.
+- Không cắt xén khung hình video gốc.
+
+### 8. Bánh kem
+- Thổi nến được (micro hoặc nút).
+- Có khói và particle đẹp khi tắt.
+- Thắp lại được.
+
+### 9. Cấu trúc 6 cảnh
+1. Phòng ngủ chính
+2. Phòng 2
+3. Phòng 3
+4. Phòng 4
+5. Phòng tổ chức sinh nhật (đặc biệt): thêm nhân vật ảo, đặt tên bay trên đầu, upload ảnh mặt cho Nhân Vật ảo và Nhân Vật chính, chỉnh vị trí, nút selfie nhóm.
+6. Ngoài sân – nhìn lại căn nhà (cinematic).
+
+**Cảnh 6:**
+- Đứng nhìn căn nhà → xe đạp đến đón → hội thoại:
+  - Phúc An: “Cháu chở Cuczang đi ăn nha Bác”
+  - Khánh Vy: “Cái Ông này, nói gì bậy bạ vậy”
+  - Phúc An: “Ý là đi ăn uống á, vỗ béo ấy”
+  - … : “Đi chơi nhớ về sớm nha hai Đứa”
+  - Phúc An & Khánh Vy: “Dạ~~~”
+- Màn hình tối dần.
+
+**Sau khi hoàn thành toàn bộ cốt truyện / chơi xong:**
+- Người chơi được tự do đi lại giữa tất cả các phòng và ngoài sân.
+- Không còn bị khóa tiến trình.
+
+### 10. Hệ thống cốt truyện
+- Hội thoại hiện trực tiếp trên màn hình.
+- Mỗi lần 3 lựa chọn.
+- Phân nhánh sâu.
+- Sự kiện ngẫu nhiên: Bố/Mẹ gọi hoặc nói vọng vào, tin nhắn bạn bè, em trai chúc mừng sinh nhật…
+- Nhắn đủ 3 câu với Phúc An → An đề nghị hát → 2 lựa chọn (Nghe / Không). Nghe thì nhận audio.
+
+### 11. Chi tiết đặc biệt
+- 2 tờ giấy “kết hôn” ngây thơ (Long & Vy), chữ ký và dấu vân tay đè lên nhau khó đọc, không lộ tên Long rõ ràng.
+- Dev Mode: tự do dịch chuyển giữa mọi phòng/cảnh khi đang phát triển.
+
+### 12. Âm thanh
+- Âm thanh môi trường thay đổi theo thời gian, mùa, trạng thái cửa sổ.
+- Sound effect đầy đủ.
+- Sử dụng file “Happy Birthday To You .m4a” đúng ngữ cảnh.
+
+### 13. Yêu cầu khác
+- Lưu tiến trình (localStorage).
+- Loading khi chuyển cảnh.
+- Tất cả phòng chơi được đều có đầy đủ hệ thống tương tác cao cấp như nhau.
+- Code sạch, dễ mở rộng.
+
+### 14. Thứ tự ưu tiên xây dựng
+1. Hệ thống nhìn + cầm/đặt đồ tự do + vật lý + mang đồ sang phòng
+2. Phòng ngủ chính hoàn chỉnh
+3. Điện thoại đầy đủ
+4. Các phòng còn lại
+5. Cốt truyện
+6. Phòng sinh nhật + cảnh 6 + chế độ tự do sau khi chơi xong
+7. Polish
+
+Hãy xây dựng một cách chỉnh chu, chi tiết đến từng cơ chế nhỏ, ưu tiên cảm giác thật và được tương tác sâu.
+
+---
